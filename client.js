@@ -10,7 +10,7 @@
  * table. All copy goes through the Client locale service.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-cognitive-findings',
+  id: '@kioju/dsh-cognitive-findings',
   factory(require) {
     const React = require('react')
     const h = React.createElement

@@ -21,7 +21,11 @@ function loadClient() {
   vm.runInNewContext(source, { window })
 
   assert.ok(entry, 'client.js registers a module entry')
-  assert.equal(entry.id, 'dsh-cognitive-findings')
+  // The client module graph keys each row by the package name, so the bundle
+  // must register under exactly that name: a stale id leaves the row without a
+  // factory and its UI never appears.
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(entry.id, pkg.name, 'the bundle registers under the package name')
 
   const React = {
     createElement(type, props, ...children) {

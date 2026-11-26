@@ -1,6 +1,6 @@
 {
   "name": "@kioju/dsh-cognitive-findings",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Record out-of-scope findings without detouring: a deferral queue for DSH agents.",
   "type": "module",
   "main": "lib/index.js",
