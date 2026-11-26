@@ -1,0 +1,8 @@
+node_modules/
+lib/
+*.tgz
+*.log
+
+# Findings written when this repository is itself a working directory.
+# Commit this directory instead if you want the ledger in version control.
+.dsh/

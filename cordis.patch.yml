@@ -1,0 +1,21 @@
+# dsh-cognitive-findings — DSH bundle patch layer
+#
+# Registers the findings ledger plugin. It contributes four model tools
+# (finding_add / finding_list / finding_update / finding_resolve), a passive
+# recall context, a short instruction, the `/cognitive-findings` human command,
+# and one UI card per tool.
+#
+# Storage lives beside the workspace, not in the DSH home:
+#   <projectRoot>/.dsh/cognitive-findings/findings.json
+#
+# Reset is physical deletion of that directory. There is no delete tool.
+
+- insert:
+    - id: cognitive-findings
+      name: 'dsh-cognitive-findings'
+      config:
+        # Active findings at least this old are marked stale in recall,
+        # /cognitive-findings, and the UI card.
+        staleAfterDays: 14
+        # How many active findings the passive recall prompt shows.
+        recallLimit: 10
