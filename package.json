@@ -1,5 +1,5 @@
 {
-  "name": "dsh-cognitive-findings",
+  "name": "@kioju/dsh-cognitive-findings",
   "version": "0.4.0",
   "description": "Record out-of-scope findings without detouring: a deferral queue for DSH agents.",
   "type": "module",
@@ -38,6 +38,7 @@
     "dsh": ">=0.2.2-rc.3 <0.3.0"
   },
   "scripts": {
+    "prepack": "npm run build",
     "build": "tsc -p tsconfig.json",
     "clean": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\"",
     "test": "node --test",
@@ -52,8 +53,19 @@
   ],
   "author": "kiojuvr",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kiojuvr/dsh-cognitive-findings.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kiojuvr/dsh-cognitive-findings/issues"
+  },
+  "homepage": "https://github.com/kiojuvr/dsh-cognitive-findings#readme",
   "dependencies": {
-    "dsh-cognitive-core": "file:../dsh-cognitive-core"
+    "@kioju/dsh-cognitive-core": "^0.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

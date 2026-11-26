@@ -105,4 +105,4 @@ export function apply(ctx: Context, rawConfig?: unknown): void {
 export { FindingsService, findingsFile } from './findings/service.js'
 export { registerFindingsCommand } from './findings/command.js'
 export * from './findings/schema.js'
-export { findProjectRoot } from 'dsh-cognitive-core'
+export { findProjectRoot } from '@kioju/dsh-cognitive-core'

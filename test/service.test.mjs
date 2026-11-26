@@ -5,7 +5,7 @@ import path from 'node:path'
 import test from 'node:test'
 
 import { FindingsService, findingsFile } from '../lib/findings/service.js'
-import { findProjectRoot } from 'dsh-cognitive-core'
+import { findProjectRoot } from '@kioju/dsh-cognitive-core'
 
 /** A temporary workspace with a `.git` marker, so it is its own project root. */
 function workspace() {

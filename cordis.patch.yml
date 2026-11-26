@@ -12,7 +12,7 @@
 
 - insert:
     - id: cognitive-findings
-      name: 'dsh-cognitive-findings'
+      name: '@kioju/dsh-cognitive-findings'
       config:
         # Active findings at least this old are marked stale in recall,
         # /cognitive-findings, and the UI card.

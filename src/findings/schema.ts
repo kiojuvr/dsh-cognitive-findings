@@ -1,4 +1,4 @@
-import type { Evidence } from 'dsh-cognitive-core'
+import type { Evidence } from '@kioju/dsh-cognitive-core'
 
 /**
  * Finding domain model.
@@ -52,8 +52,8 @@ export interface DiscoverySite {
   timestamp: string
 }
 
-export type { Evidence } from 'dsh-cognitive-core'
-export { parseEvidence } from 'dsh-cognitive-core'
+export type { Evidence } from '@kioju/dsh-cognitive-core'
+export { parseEvidence } from '@kioju/dsh-cognitive-core'
 
 export interface FindingRelation {
   type: 'duplicate_of' | 'blocks' | 'blocked_by' | 'related'
@@ -110,9 +110,8 @@ export interface Finding {
   discoveredDuring: TaskRef | null
   /**
    * The objective node this finding belongs to, when known (D84).
-   * A string reference (`objective/dashboard`), not a relation entity: the
-   * findings plugin does not read the memory ledger, so this is recorded by
-   * the caller and counted by the dashboard.
+   * The caller supplies a string reference (for example, `objective/dashboard`).
+   * The dashboard uses it to associate the finding with a node.
    */
   node?: string
   discovered: DiscoverySite

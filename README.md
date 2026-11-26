@@ -60,7 +60,7 @@ Tune the plugin through the bundle row's `config`:
 
 ```yaml
 - id: cognitive-findings
-  name: 'dsh-cognitive-findings'
+  name: '@kioju/dsh-cognitive-findings'
   config:
     staleAfterDays: 14
     recallLimit: 10
@@ -70,24 +70,20 @@ Tune the plugin through the bundle row's `config`:
 
 ## Install
 
-Every cognitive plugin installs with the same four steps.
+In DSH, open **Plugins**, choose **Add plugin**, and enter
+`@kioju/dsh-cognitive-findings`. From a shell the same install is
+`dsh plugin add @kioju/dsh-cognitive-findings`. The plugin is enabled when it is added;
+switch it on in **Plugins** if it is not.
 
-1. Put the shared library in a sibling checkout named `dsh-cognitive-core`. It
-   ships its built `lib/`, so it needs no build step of its own, and it is never
-   added to DSH directly.
-2. In this plugin's directory, run `npm install`, then `npm run build` when the
-   package declares a build script. `npm install` links `dsh-cognitive-core` into
-   the checkout, because a linked checkout keeps its own `node_modules`.
-3. Add this directory to DSH: **Plugins > Add plugin**, or
-   `dsh plugin --profile <profile> add <absolute path>` from a shell. The
-   installer writes the `link:` dependency and the bundle entry into the
-   profile's `package.json`; do not edit it by hand.
-4. The plugin is enabled when it is added. If it is not, enable it in
-   **Plugins**.
+The package is its own bundle (`dsh.bundle.patch`), and the shared library
+`@kioju/dsh-cognitive-core` arrives as an ordinary dependency — no checkout, no build
+step, nothing to place beside it. The browser half (`dsh.client`) ships with the
+package; reload the page after an update.
 
-The plugin is its own bundle (`dsh.bundle.patch`), so the profile needs no other
-entry. A browser half, when the package declares one (`dsh.client`), is served
-from the checkout; reload the page after changing it.
+The other cognitive plugins install the same way: `@kioju/dsh-cognitive-model` (the
+graph and the recall block a session starts from) and `@kioju/dsh-cognitive-dashboard`
+(the **Cognition** tab, which draws on both). Each is independent; this one needs
+neither.
 
 ## Storage
 

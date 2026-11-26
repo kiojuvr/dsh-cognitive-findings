@@ -1,4 +1,4 @@
-import { createDirectoryResolver as createFromCore, type DirectoryResolver } from 'dsh-cognitive-core'
+import { createDirectoryResolver as createFromCore, type DirectoryResolver } from '@kioju/dsh-cognitive-core'
 import type { Context } from '../cordis.js'
 
 export type { DirectoryResolver }

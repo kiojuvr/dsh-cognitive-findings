@@ -1,5 +1,5 @@
-import { JsonStore, findProjectRoot, newId, workspaceFile } from 'dsh-cognitive-core'
-import type { Evidence, StoreDocument } from 'dsh-cognitive-core'
+import { JsonStore, findProjectRoot, newId, workspaceFile } from '@kioju/dsh-cognitive-core'
+import type { Evidence, StoreDocument } from '@kioju/dsh-cognitive-core'
 import {
   ACTIVE_STATUSES,
   CLOSING_STATUSES,
