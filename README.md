@@ -1,5 +1,7 @@
 # dsh-cognitive-findings
 
+> 日本語: [README.ja.md](README.ja.md)
+
 A deferral queue for DSH agents. While working on one task you notice a problem that belongs to another. The two obvious responses are both bad: detour and fix it now (the original task drifts), or ignore it (the discovery is lost). This plugin adds the third option — record it in one call, keep working, pick it up later.
 
 It is **not** a task list. A todo says "I decided to do this". A finding says "I did not plan this, but it exists". The plugin is built so the agent never has to decide whether it is drifting: recording *is* the deferral.
